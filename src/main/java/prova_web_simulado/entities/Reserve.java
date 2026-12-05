@@ -1,0 +1,123 @@
+package prova_web_simulado.entities;
+
+import jakarta.persistence.*;
+import org.springframework.security.config.annotation.authentication.configuration.GlobalAuthenticationConfigurerAdapter;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Entity
+public class Reserve {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String responsible;
+
+    @Column(nullable = false)
+    private String email;
+
+    @Column(nullable = false)
+    private Integer participantsQuantity;
+
+    @Column(nullable = false)
+    private LocalDateTime startTime;
+
+    @Column(nullable = false)
+    private LocalDateTime endTime;
+
+    @Column(nullable = false, length = 128)
+    private String purpose;
+
+    @Column(nullable = false)
+    private ReserveStatus status;
+
+    @Column(nullable = false)
+    private Room room;
+
+    public Reserve(Long id, String responsible, String email, Integer participantsQuantity, LocalDateTime startTime, LocalDateTime endTime, String purpose, ReserveStatus status, Room room) {
+        this.id = id;
+        this.responsible = responsible;
+        this.email = email;
+        this.participantsQuantity = participantsQuantity;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.purpose = purpose;
+        this.status = status;
+        this.room = room;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getResponsible() {
+        return responsible;
+    }
+
+    public void setResponsible(String responsible) {
+        this.responsible = responsible;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public Integer getParticipantsQuantity() {
+        return participantsQuantity;
+    }
+
+    public void setParticipantsQuantity(Integer participantsQuantity) {
+        this.participantsQuantity = participantsQuantity;
+    }
+
+    public LocalDateTime getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(LocalDateTime startTime) {
+        this.startTime = startTime;
+    }
+
+    public LocalDateTime getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(LocalDateTime endTime) {
+        this.endTime = endTime;
+    }
+
+    public String getPurpose() {
+        return purpose;
+    }
+
+    public void setPurpose(String purpose) {
+        this.purpose = purpose;
+    }
+
+    public ReserveStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(ReserveStatus status) {
+        this.status = status;
+    }
+
+    public Room getRoom() {
+        return room;
+    }
+
+    public void setRoom(Room room) {
+        this.room = room;
+    }
+}
