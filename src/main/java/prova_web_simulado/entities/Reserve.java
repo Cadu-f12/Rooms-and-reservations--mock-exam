@@ -2,6 +2,7 @@ package prova_web_simulado.entities;
 
 import jakarta.persistence.*;
 import org.springframework.security.config.annotation.authentication.configuration.GlobalAuthenticationConfigurerAdapter;
+import org.springframework.web.bind.annotation.Mapping;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -19,13 +20,13 @@ public class Reserve {
     @Column(nullable = false)
     private String email;
 
-    @Column(nullable = false)
+    @Column(name = "participants_quantity", nullable = false)
     private Integer participantsQuantity;
 
-    @Column(nullable = false)
+    @Column(name = "start_time", nullable = false)
     private LocalDateTime startTime;
 
-    @Column(nullable = false)
+    @Column(name = "end_time", nullable = false)
     private LocalDateTime endTime;
 
     @Column(nullable = false, length = 128)
@@ -34,7 +35,8 @@ public class Reserve {
     @Column(nullable = false)
     private ReserveStatus status;
 
-    @Column(nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(nullable = false)
     private Room room;
 
     public Reserve(Long id, String responsible, String email, Integer participantsQuantity, LocalDateTime startTime, LocalDateTime endTime, String purpose, ReserveStatus status, Room room) {

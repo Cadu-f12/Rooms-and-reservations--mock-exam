@@ -9,16 +9,16 @@ public class Room {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String name;
 
     @Column(nullable = false)
     private String location;
 
-    @Column(nullable = false)
+    @Column(name = "maximum_capacity", nullable = false)
     private Integer maximumCapacity;
 
-    @Column(columnDefinition = "BOOLEAN DEFAULT TRUE")
+    @Column(name = "is_available", nullable = false)
     private Boolean isAvailable = true;
 
     public Room(Long id, String name, String location, Integer maximumCapacity, Boolean isAvailable) {
