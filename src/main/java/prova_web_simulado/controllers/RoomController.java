@@ -21,20 +21,21 @@ public class RoomController {
     }
 
     @PostMapping
-    public ResponseEntity<RoomResponse> createRoom(@Valid @RequestBody RoomRequest room) {
-        return ResponseEntity.status(HttpStatus.CREATED).body();
+    public ResponseEntity<RoomResponse> createRoom(@Valid @RequestBody RoomRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                roomService.createRoom(request)
+        );
     }
 
     @GetMapping
     public ResponseEntity<List<RoomResponse>> listRooms() {
-        return ResponseEntity.ok();
+        return ResponseEntity.ok(roomService.listRooms());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<RoomResponse> getRoom(@PathVariable Long id) {
-        return ResponseEntity.ok();
+        return ResponseEntity.ok(roomService.getRoom(id));
     }
-
 }
 
 
