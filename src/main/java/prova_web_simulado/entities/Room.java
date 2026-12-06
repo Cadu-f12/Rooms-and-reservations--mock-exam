@@ -29,6 +29,9 @@ public class Room {
         this.isAvailable = isAvailable;
     }
 
+    public Room() {
+    }
+
     public Long getId() {
         return id;
     }

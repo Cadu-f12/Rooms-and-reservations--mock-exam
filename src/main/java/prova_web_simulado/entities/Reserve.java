@@ -51,6 +51,9 @@ public class Reserve {
         this.room = room;
     }
 
+    public Reserve() {
+    }
+
     public Long getId() {
         return id;
     }
