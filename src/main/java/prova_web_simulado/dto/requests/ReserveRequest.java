@@ -11,24 +11,24 @@ public record ReserveRequest(
         @JsonProperty("responsavel")
         String responsible,
         @NotNull
-        @JsonProperty("email_responsavel")
+        @JsonProperty("emailResponsavel")
         String email,
         @NotNull
         @Positive
-        @JsonProperty("quantidade_participantes")
+        @JsonProperty("quantidadeParticipantes")
         Integer participantsQuantity,
         @NotNull
-        @JsonProperty("data_hora_inicio")
+        @JsonProperty("dataHoraInicio")
         LocalDateTime startTime,
         @NotNull
-        @JsonProperty("data_hora_fim")
+        @JsonProperty("dataHoraFim")
         LocalDateTime endTime,
         @NotNull
         @JsonProperty("finalidade")
         String purpose,
         @NotNull
         @Positive
-        @JsonProperty("sala_id")
+        @JsonProperty("salaId")
         Long room
 ) {
 }
