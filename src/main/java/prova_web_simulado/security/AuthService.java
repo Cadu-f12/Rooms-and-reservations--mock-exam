@@ -6,7 +6,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import prova_web_simulado.repostiories.UserRepository;
 
-@Service
 public class AuthService implements UserDetailsService {
 
     private final UserRepository userRepository;
